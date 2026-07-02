@@ -1,0 +1,183 @@
+/* 색상 시스템: 단일 진실 공급원 */
+:root {
+  --color-primary: #FF6B35;
+  --color-accent: #FF8C42;
+  --gradient-brand: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  --gradient-brand-horizontal: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+/* 타이핑 커서 애니메이션 */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-cursor::after {
+  content: '|';
+  animation: blink 0.8s infinite;
+  color: var(--color-primary);
+}
+
+/* 스크롤 애니메이션 초기 상태 */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* 애니메이션 진입 상태 */
+.fade-up.visible,
+.fade-in.visible,
+.slide-left.visible,
+.slide-right.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* 스킬 프로그레스 바 */
+.skill-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.dark .skill-bar {
+  background: #334155;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--gradient-brand-horizontal);
+}
+
+/* 네비게이션 활성 링크 */
+.nav-link {
+  position: relative;
+  transition: color 0.2s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--gradient-brand-horizontal);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* 프로젝트 카드 호버 */
+.project-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 40px 80px rgba(255, 107, 53, 0.2), 0 0 40px rgba(255, 107, 53, 0.1);
+  background-color: rgba(255, 107, 53, 0.05);
+}
+
+.project-card:hover h3 {
+  color: #FF6B35;
+}
+
+/* 스무스 스크롤 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 페이지 로딩 오버레이 */
+#page-loader {
+  transition: opacity 0.5s ease;
+}
+
+/* 경력 타임라인 라인 */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -29px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  border: 2px solid white;
+  box-shadow: 0 0 0 3px #3B82F620;
+}
+
+.dark .timeline-item::before {
+  border-color: #0F172A;
+}
+
+/* 그라디언트 텍스트 */
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 섹션 구분선 */
+.section-divider {
+  width: 60px;
+  height: 4px;
+  background: var(--gradient-brand-horizontal);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+/* 기술 태그 배지 */
+.tech-badge {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-badge:hover {
+  transform: translateY(-2px);
+}
+
+/* 스크롤바 스타일 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1E293B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-primary), var(--color-accent));
+  border-radius: 3px;
+}

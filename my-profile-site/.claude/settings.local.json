@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Bash(python -m http.server 8000)",
+      "Bash(curl -s http://localhost:8000)",
+      "Bash(curl -s -I http://localhost:8000)",
+      "PowerShell(Start-Process \"http://localhost:8000\")"
+    ]
+  }
+}
